@@ -1,0 +1,11 @@
+{
+  "agency": { "slug": "demo-agency", "name": "Demo Agency", "product_name": "Goodname" },
+  "operator_name": "Operator",
+  "client": { "slug": "jane-example", "name": "Jane Example" },
+  "assets": [
+    { "type": "name", "value": "Jane Example", "cadence_minutes": 360 },
+    { "type": "brand", "value": "Example Podcast", "cadence_minutes": 1440 },
+    { "type": "domain", "value": "example.com", "cadence_minutes": 1440 },
+    { "type": "email", "value": "jane@example.com", "cadence_minutes": 1440 }
+  ]
+}

@@ -1,0 +1,53 @@
+Goodname
+Copyright 2026 Jesse Maitland / Maitland Enterprises LLC
+
+The Goodname core is licensed under the Apache License, Version 2.0. See LICENSE.
+The Apache License does not grant permission to use the Goodname, Jesse Maitland,
+or Maitland Enterprises LLC names or trademarks, except for customary attribution.
+
+Third-party software and data
+-----------------------------
+
+1. WhatsMyName
+   Username checks fetch the WhatsMyName site list at runtime from
+   https://github.com/WebBreacher/WhatsMyName (pinned upstream commit).
+   Copyright (C) 2015-2026 Micah "WebBreacher" Hoffman and contributors.
+   The list is licensed under Creative Commons Attribution-ShareAlike 4.0
+   International (CC BY-SA 4.0): https://creativecommons.org/licenses/by-sa/4.0/
+   Goodname filters out archived, invalid, and unsafe entries in memory.
+   The dataset is not bundled with or relicensed by Goodname and remains under
+   CC BY-SA 4.0. Redistribute that dataset only under its own license, with
+   attribution.
+
+2. Optional Holehe email-check plugin
+   plugins/holehe-email-check/ is a separate, optional service that uses
+   Holehe by megadose and contributors: https://github.com/megadose/holehe
+   That directory is licensed under the GNU General Public License,
+   version 3 or (at your option) any later version. See
+   plugins/holehe-email-check/LICENSE. It is not part of the Apache-2.0 core
+   and is neither installed nor deployed with the core.
+
+3. Other data
+   - California Privacy Protection Agency data broker registry (public record):
+     https://cppa.ca.gov/data_broker_registry/
+   - Optery data brokers directory, by Optery:
+     https://github.com/optery/optery-data-brokers-directory
+     Licensed CC BY-NC-SA 4.0: https://creativecommons.org/licenses/by-nc-sa/4.0/
+     Not bundled. Import is disabled unless the operator enables it and accepts
+     responsibility for complying with that license.
+   - Public Sans font, loaded at runtime from Google Fonts, SIL Open Font
+     License 1.1.
+
+4. Optional external workers
+   Maigret (https://github.com/soxoj/maigret) and OpenOSINT
+   (https://github.com/OpenOSINT/OpenOSINT) are MIT-licensed tools that can run
+   in a separately installed worker. They are not bundled.
+
+5. Default interface assets
+   The favicon and the SVG files in public/ originate from the Create Next App
+   template. Next.js is copyright Vercel, Inc. and licensed under MIT.
+
+6. Dependencies
+   Dependencies are installed by npm and pip and remain under their respective
+   licenses. sharp (Apache-2.0) uses libvips (LGPL-3.0-or-later) as separate
+   native packages. See THIRD_PARTY_NOTICES.md for the full dependency list.

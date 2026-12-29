@@ -1,0 +1,30 @@
+import type { Scanner, Hit } from "./types";
+
+// Google Custom Search JSON API.
+// Needs GOOGLE_CSE_KEY and GOOGLE_CSE_CX (a Programmable Search Engine set to "search the entire web").
+// Free tier: 100 queries/day. Paid: $5 per 1,000.
+export const googleScanner: Scanner = {
+  name: "google",
+  handles: (a) => ["name", "brand", "keyword"].includes(a.type),
+  async run(asset) {
+    const key = process.env.GOOGLE_CSE_KEY, cx = process.env.GOOGLE_CSE_CX;
+    if (!key || !cx) return { hits: [], skipped: "GOOGLE_CSE_KEY or GOOGLE_CSE_CX not set" };
+    const q = `"${asset.value}"`;
+    const hits: Hit[] = [];
+    // Two pages = 20 results, enough to cover page one and most of page two.
+    for (const start of [1, 11]) {
+      const u = new URL("https://www.googleapis.com/customsearch/v1");
+      u.searchParams.set("key", key); u.searchParams.set("cx", cx);
+      u.searchParams.set("q", q); u.searchParams.set("start", String(start));
+      u.searchParams.set("dateRestrict", "m1"); // new in the last month; weekly full sweep can drop this
+      const r = await fetch(u, { cache: "no-store" });
+      if (!r.ok) throw new Error(`google ${r.status} (key starts "${key.slice(0,4)}", length ${key.length}; cx length ${cx.length}): ${(await r.text()).slice(0,200)}`);
+      const j = await r.json();
+      for (const it of j.items ?? []) {
+        hits.push({ source: "google", url: it.link, title: it.title, snippet: it.snippet, raw: { displayLink: it.displayLink, rank: hits.length + 1 } });
+      }
+      if (!j.queries?.nextPage) break;
+    }
+    return { hits };
+  },
+};
